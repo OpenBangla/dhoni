@@ -3,9 +3,7 @@
 [![crates.io](https://img.shields.io/crates/v/dhoni.svg)](https://crates.io/crates/dhoni)
 [![DOCS.rs](https://docs.rs/dhoni/badge.svg)](https://docs.rs/dhoni)
 
-A crate for converting Bengali text into their phonetic counterpart.
-
-*Requires Rust version >= 1.31*
+A crate for converting Bengali text into a phonetic Roman counterpart (Avro, Khipro).
 
 ## Usage
 Add this to your `Cargo.toml`:
@@ -15,12 +13,14 @@ dhoni = "0.1"
 ```
 
 ## Example
-This example shows how to use this crate:
 ```rust
-use dhoni::convert_to_phonetic;
+use dhoni::{avro, khipro};
 
-let banglish = convert_to_phonetic("আমি");
+let banglish = avro::convert("আমি");
 assert_eq!(banglish, "ami");
+
+let khipro = khipro::convert("চাঁদ");
+assert_eq!(khipro, "ca/d");
 ```
 
 ## License
