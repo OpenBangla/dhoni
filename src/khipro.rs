@@ -2,7 +2,7 @@
 //!
 //! This module provides transliteration according to the Khipro layout convention.
 
-use crate::utils::normalize_nukta;
+use crate::utils::normalize_bengali;
 
 /// Consonant conjunct special cases: (first, second after virama) → spelling.
 const SPECIAL_CONJUNCTS: &[(char, char, &str)] = &[
@@ -100,7 +100,7 @@ fn letter_map(letter: char) -> Option<&'static str> {
 
 fn convert_with(input: &str) -> String {
     let mut converted = String::with_capacity(input.len());
-    let chars = normalize_nukta(input);
+    let chars = normalize_bengali(input);
 
     let mut index = 0;
     while index < chars.len() {

@@ -2,7 +2,7 @@
 //!
 //! This module provides transliteration according to the Avro Phonetic convention.
 
-use crate::utils::{normalize_nukta, NUKTA};
+use crate::utils::{normalize_bengali, NUKTA};
 
 /// Consonant conjunct special cases: (first, second after virama) → spelling.
 const SPECIAL_CONJUNCTS: &[(char, char, &str)] = &[
@@ -121,7 +121,7 @@ fn push_inherent_o(out: &mut String, chars: &[char], next: usize, style: Style) 
 
 fn convert_with(input: &str, style: Style) -> String {
     let mut converted = String::with_capacity(input.len());
-    let chars = normalize_nukta(input);
+    let chars = normalize_bengali(input);
 
     let mut index = 0;
     while index < chars.len() {
